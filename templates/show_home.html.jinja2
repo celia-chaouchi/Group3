@@ -1,18 +1,8 @@
-<html>
-<head>
-    <title>Acceuil</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="panneau col-12" id="fb">
-                <h1>
-                    Bienvenue chez Fakebook !
-                </h1>
-</head>
-<body>
-<h1>Acceuil</h1>
-</body>
+{%  extends "templatebase.html.jinja2" %}
+{%  block content %}
 
-</html>
+<h1>Homepage</h1>
+<br>
+<p>Click <a href="/logout">here</a> to logout.</p>
+
+{%  endblock %}
