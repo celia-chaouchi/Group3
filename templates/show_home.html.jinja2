@@ -1,5 +1,8 @@
-<html>
-<head>
-    <title>Acceuil</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</html>
+{%  extends "templatebase.html.jinja2" %}
+{%  block content %}
+
+<h1>Homepage</h1>
+<br>
+<p>Click <a href="/logout">here</a> to logout.</p>
+
+{%  endblock %}
