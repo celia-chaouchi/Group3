@@ -10,9 +10,7 @@ def home():
 def login():
     return flask.render_template("show_login.html.jinja2")
 
-@app.route("/login/administrateur/<int: id_administrateur>")
-def hello():
-    return "Hello, World! I am running on a container!"
+
 
 if __name__ == "__main__":
     app.run()
