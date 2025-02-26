@@ -1,7 +1,7 @@
 import flask
 from flask import Flask, session, flash, render_template, redirect, url_for, request
 from functools import wraps
-from database.database import db
+from database.database import db, Users
 
 app = Flask(__name__)
 database_path = r"C:\Users\pablo\PycharmProjects\Group3\database\sqlite_N=100_seed=42.db"
@@ -45,8 +45,15 @@ def welcome():
 @app.route("/login", methods=['GET', 'POST'])
 def login():
     error = None
+    print(Users)
     if request.method == 'POST':
-        if request.form['user_id'] != 'admin' or request.form['password'] != 'admin':
+        if request.form['user_id'] == 'admin' and request.form['password'] == 'admin':
+            session['logged_in'] = True
+            flash('Welcome Admin')
+            return redirect(url_for('admin'))
+        elif request.form['user_id'] not in Users:
+            error = 'Invalid Credentials. Please try again.'
+        elif Users[request.form['user_id']] != request.form['password']:
             error = 'Invalid Credentials. Please try again.'
         else:
             session['logged_in'] = True
@@ -62,6 +69,17 @@ def logout():
     flash('You were just logged out')
     return redirect(url_for('welcome'))
 
+@app.route("/register", methods=['GET', 'POST'])
+def register():
+    error = None
+    if request.method == 'POST':
+        if request.form['user_id'] in Users:
+            error = 'User already exists'
+        else:
+            Users[request.form['user_id']] = request.form['password']
+            flash('You were successfully registered')
+            return redirect(url_for('login'))
+    return flask.render_template('show_register.html.jinja2', error=error)
 
 
 
