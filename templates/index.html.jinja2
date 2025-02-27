@@ -1,0 +1,271 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&family=Sigmar&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@100..900&family=Sigmar&display=swap" rel="stylesheet">
+    <title>Movie Design</title>
+</head>
+<body>
+<div class="navbar">
+    <div class="navbar-container">
+        <div class="logo-container"><h1 class="logo">F'ILM(T)</h1></div>
+        <div class="menu-container">
+            <ul class="menu-list">
+                <li class="menu-list-item"><a href="#">Home</a></li>
+                <li class="menu-list-item"><a href="#">Movies</a></li>
+                <li class="menu-list-item"><a href="#">Series</a></li>
+                <li class="menu-list-item"><a href="#">About</a></li>
+                <li class="menu-list-item"><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="profile-container">
+            <div class="profile-text-container">
+                <span class="profile-text">Profile</span>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="content-container">
+            <div class="featured-content" style="background: linear-gradient(to bottom, rgba(0,0,0,0), #151515), url('{{ url_for('static', filename='halflife.jpg') }}');">
+                <div class="featured-content-text">
+                    <h1 class="featured-content-title">Half Life</h1>
+                    <p class="featured-content-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                    <button class="featured-content-button">More informations</button>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">Latest releases</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Halo</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">Latest releases</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Halo</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">Latest releases</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Halo</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title">Latest releases</h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Halo</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <span class="movie-list-item-title">Call Of Dury MW3</span>
+                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
+                            <button class="movie-list-item-button">More informations</button>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

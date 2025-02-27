@@ -81,7 +81,9 @@ def register():
             return redirect(url_for('login'))
     return flask.render_template('show_register.html.jinja2', error=error)
 
-
+@app.route("/test")
+def test():
+    return flask.render_template("index.html.jinja2")
 
 if __name__ == "__main__":
     app.run()
