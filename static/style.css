@@ -46,6 +46,17 @@ body{
     color: white;
 }
 
+.menu-list-button{
+    background-color: black;
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    padding: 10px 30px;
+    border: none;
+    cursor: pointer;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
 .profile-container{
     flex: 2;
     display: flex;

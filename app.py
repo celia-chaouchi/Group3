@@ -1,7 +1,8 @@
 import flask
-from flask import Flask, session, flash, render_template, redirect, url_for, request
+from flask import Flask, session, flash, render_template, redirect, url_for, request, send_file
 from functools import wraps
 from database.database import db, Users
+import io
 
 app = Flask(__name__)
 database_path = r"C:\Users\pablo\PycharmProjects\Group3\database\sqlite_N=100_seed=42.db"
@@ -10,7 +11,7 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECRET_KEY'] = "super secret key"
 db.init_app(app)
 with app.test_request_context():
-    from database.models import Movies
+    from database.models import Movies, Posters
 
 
 
@@ -84,6 +85,18 @@ def register():
 @app.route("/test")
 def test():
     return flask.render_template("index.html.jinja2")
+
+@app.route("/image/<int:movie_id>")
+def get_poster(movie_id):
+    poster = Posters.query.filter_by(movie_id=movie_id).first()
+    image = io.BytesIO(poster.image_data)
+    return send_file(image, mimetype='image/jpeg')
+
+@app.route("/random_poster")
+def get_random_poster():
+    poster = Posters.query.order_by(db.func.random()).first()
+    image = io.BytesIO(poster.image_data)
+    return send_file(image, mimetype='image/jpeg')
 
 if __name__ == "__main__":
     app.run()

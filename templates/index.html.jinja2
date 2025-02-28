@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&family=Sigmar&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@100..900&family=Sigmar&display=swap" rel="stylesheet">
-    <title>Movie Design</title>
+    <title>F'ILM(T)</title>
 </head>
 <body>
 <div class="navbar">
@@ -17,11 +17,11 @@
         <div class="logo-container"><h1 class="logo">F'ILM(T)</h1></div>
         <div class="menu-container">
             <ul class="menu-list">
-                <li class="menu-list-item"><a href="#">Home</a></li>
-                <li class="menu-list-item"><a href="#">Movies</a></li>
-                <li class="menu-list-item"><a href="#">Series</a></li>
-                <li class="menu-list-item"><a href="#">About</a></li>
-                <li class="menu-list-item"><a href="#">Contact</a></li>
+                <li><a href="#" class="menu-list-button">Home</a></li>
+                <li><a href="#" class="menu-list-button">Movies</a></li>
+                <li><a href="#" class="menu-list-button">Series</a></li>
+                <li><a href="#" class="menu-list-button">About</a></li>
+                <li><a href="#" class="menu-list-button">Contact</a></li>
             </ul>
         </div>
         <div class="profile-container">
@@ -32,7 +32,16 @@
     </div>
     <div class="container">
         <div class="content-container">
-            <div class="featured-content" style="background: linear-gradient(to bottom, rgba(0,0,0,0), #151515), url('{{ url_for('static', filename='halflife.jpg') }}');">
+            <script>
+                function loadRandomImages() {
+                    let images = document.querySelectorAll(".featured-content");
+                    images.forEach(img => {
+                        img.src = "/random_poster?" + Math.random();
+                    });
+                }
+                window.onload = loadRandomImages;
+            </script>
+            <div class="featured-content" style="background: linear-gradient(to bottom, rgba(0,0,0,0), #151515), url('{{ url_for('get_random_poster') }}');">
                 <div class="featured-content-text">
                     <h1 class="featured-content-title">Half Life</h1>
                     <p class="featured-content-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam. Nullam eget nunc nec nunc tincidunt aliquam.</p>
@@ -44,49 +53,58 @@
                 <div class="movie-list-wrapper">
                     <div class="movie-list">
                         <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <script>
+                                function loadRandomImages() {
+                                    let images = document.querySelectorAll(".movie-list-item-img");
+                                    images.forEach(img => {
+                                        img.src = "/random_poster?" + Math.random();
+                                    });
+                                }
+                                window.onload = loadRandomImages;
+                            </script>
+                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
                             <span class="movie-list-item-title">Halo</span>
                             <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
                             <button class="movie-list-item-button">More informations</button>
                         </div>
                         <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
                             <span class="movie-list-item-title">Call Of Dury MW3</span>
                             <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
                             <button class="movie-list-item-button">More informations</button>
                         </div>
                         <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
                             <span class="movie-list-item-title">Call Of Dury MW3</span>
                             <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
                             <button class="movie-list-item-button">More informations</button>
                         </div>
                         <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
                             <span class="movie-list-item-title">Call Of Dury MW3</span>
                             <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
                             <button class="movie-list-item-button">More informations</button>
                         </div>
                         <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
                             <span class="movie-list-item-title">Call Of Dury MW3</span>
                             <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
                             <button class="movie-list-item-button">More informations</button>
                         </div>
                         <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
                             <span class="movie-list-item-title">Call Of Dury MW3</span>
                             <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
                             <button class="movie-list-item-button">More informations</button>
                         </div>
                         <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
+                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
                             <span class="movie-list-item-title">Call Of Dury MW3</span>
                             <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
                             <button class="movie-list-item-button">More informations</button>
                         </div>
                         <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
+                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
                             <span class="movie-list-item-title">Call Of Dury MW3</span>
                             <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
                             <button class="movie-list-item-button">More informations</button>
