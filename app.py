@@ -11,7 +11,7 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECRET_KEY'] = "super secret key"
 db.init_app(app)
 with app.test_request_context():
-    from database.models import Movies, Posters
+    from database.models import Movies, Posters, Genres
 
 
 
@@ -92,11 +92,23 @@ def get_poster(movie_id):
     image = io.BytesIO(poster.image_data)
     return send_file(image, mimetype='image/jpeg')
 
+@app.route("/title/<int:movie_id>")
+def get_title(movie_id):
+    movie = Movies.query.filter_by(id=movie_id).first()
+    return movie.name
+
 @app.route("/random_poster")
 def get_random_poster():
     poster = Posters.query.order_by(db.func.random()).first()
     image = io.BytesIO(poster.image_data)
     return send_file(image, mimetype='image/jpeg')
+
+@app.route("/movie/<int:movie_id>")
+def get_movie(movie_id):
+    movie = Movies.query.filter_by(id=movie_id).first()
+    genres = Genres.query.filter_by(movie_id=movie_id).all()
+    genre_list = [genre.genre for genre in genres]
+    return flask.render_template("movie.html.jinja2", genres=genre_list, movie=movie, movie_id=movie_id, title=movie.name, date=movie.date, desc=movie.description, rating=movie.rating)
 
 if __name__ == "__main__":
     app.run()
