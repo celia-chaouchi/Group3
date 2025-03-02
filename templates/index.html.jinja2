@@ -51,68 +51,35 @@
             <div class="movie-list-container">
                 <h1 class="movie-list-title">Latest releases</h1>
                 <div class="movie-list-wrapper">
-                    <div class="movie-list">
-                        <div class="movie-list-item">
-                            <script>
-                                function loadRandomImages() {
-                                    let images = document.querySelectorAll(".movie-list-item-img");
-                                    images.forEach(img => {
-                                        img.src = "/random_poster?" + Math.random();
-                                    });
-                                }
-                                window.onload = loadRandomImages;
-                            </script>
-                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
-                            <span class="movie-list-item-title">Halo</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('get_random_poster') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                    </div>
+                    <div class="movie-list" id="nrList"></div>
                     <i class="fa-solid fa-chevron-right arrow"></i>
                 </div>
             </div>
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                    fetch("/new_releases")
+                        .then(response => response.json())
+                        .then(nr_data => {
+                            let nrList = document.getElementById("nrList");
+                            nrList.innerHTML = "";
+
+                            nr_data.forEach(movie => {
+                                let movieItem = document.createElement("div");
+                                movieItem.classList.add("movie-list-item");
+
+                                movieItem.innerHTML = `
+                                    <img class="movie-list-item-img" src="${movie.poster_url}" alt="">
+                                    <span class="movie-list-item-title">${movie.name}</span>
+                                    <p class="movie-list-item-description">${movie.desc}</p>
+                                    <button class="movie-list-item-button" onclick="window.location.href='/movie/${movie.id}'">More informations</button>
+                                `;
+
+                                    nrList.appendChild(movieItem);
+                            });
+                        })
+                        .catch(error => console.error("Errror while loading new releases", error));
+                });
+            </script>
             <div class="movie-list-container">
                 <h1 class="movie-list-title">Latest releases</h1>
                 <div class="movie-list-wrapper">

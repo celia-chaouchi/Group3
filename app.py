@@ -1,12 +1,12 @@
 import flask
+from flask import Flask, session, flash, render_template, redirect, url_for, request, send_file, jsonify, send_from_directory
 import os
-from flask import Flask, session, flash, render_template, redirect, url_for, request, send_file
 from functools import wraps
 from database.database import db, Users
 import io
 
 app = Flask(__name__)
-BASE_DIR = os.path.abspath(os.path.dirname(__file__))  # Récupère le dossier du projet
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))  
 DB_PATH = os.path.join(BASE_DIR, "database", "sqlite_N=100_seed=42.db")
 
 app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{DB_PATH}"
@@ -14,7 +14,7 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECRET_KEY'] = "super secret key"
 db.init_app(app)
 with app.test_request_context():
-    from database.models import Movies, Posters
+    from database.models import Movies, Posters, Genres
 
 
 
@@ -92,14 +92,38 @@ def test():
 @app.route("/image/<int:movie_id>")
 def get_poster(movie_id):
     poster = Posters.query.filter_by(movie_id=movie_id).first()
-    image = io.BytesIO(poster.image_data)
-    return send_file(image, mimetype='image/jpeg')
+    if poster is not None:
+        image = io.BytesIO(poster.image_data)
+        return send_file(image, mimetype='image/jpeg')
+    else:
+        return send_from_directory("static", "blank.jpg")
 
+@app.route("/title/<int:movie_id>")
+def get_title(movie_id):
+    movie = Movies.query.filter_by(id=movie_id).first()
+    return movie.name
+
+@app.route("/new_releases")
+def get_new_releases():
+    new_releases = Movies.query.order_by(Movies.date.desc()).limit(10).all()
+    nr_list = []
+    for nr in new_releases:
+        print(nr.id)
+        poster_url = url_for('get_poster', movie_id=nr.id)
+        nr_list.append({"id": nr.id, "name": nr.name, "date": nr.date, "rating": nr.rating, "desc": nr.description, "poster_url": poster_url})
+    return jsonify(nr_list)
 @app.route("/random_poster")
 def get_random_poster():
     poster = Posters.query.order_by(db.func.random()).first()
     image = io.BytesIO(poster.image_data)
     return send_file(image, mimetype='image/jpeg')
+
+@app.route("/movie/<int:movie_id>")
+def get_movie(movie_id):
+    movie = Movies.query.filter_by(id=movie_id).first()
+    genres = Genres.query.filter_by(movie_id=movie_id).all()
+    genre_list = [genre.genre for genre in genres]
+    return flask.render_template("movie.html.jinja2", genres=genre_list, movie=movie, movie_id=movie_id, title=movie.name, date=movie.date, desc=movie.description, rating=movie.rating)
 
 if __name__ == "__main__":
     app.run()
