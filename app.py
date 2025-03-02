@@ -40,16 +40,12 @@ def index():
 
 @app.route("/welcome")
 def welcome():
-    res = Movies.query.all()
-    for r in res:
-        print(r.id)
     return flask.render_template("show_welcome.html.jinja2")
 
 
 @app.route("/login", methods=['GET', 'POST'])
 def login():
     error = None
-    print(Users)
     if request.method == 'POST':
         if request.form['user_id'] == 'admin' and request.form['password'] == 'admin':
             session['logged_in'] = True

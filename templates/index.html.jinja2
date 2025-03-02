@@ -32,15 +32,6 @@
     </div>
     <div class="container">
         <div class="content-container">
-            <script>
-                function loadRandomImages() {
-                    let images = document.querySelectorAll(".featured-content");
-                    images.forEach(img => {
-                        img.src = "/random_poster?" + Math.random();
-                    });
-                }
-                window.onload = loadRandomImages;
-            </script>
             <div class="featured-content" style="background: linear-gradient(to bottom, rgba(0,0,0,0), #151515), url('{{ url_for('get_random_poster') }}');">
                 <div class="featured-content-text">
                     <h1 class="featured-content-title">Half Life</h1>
