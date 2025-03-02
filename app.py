@@ -1,5 +1,5 @@
 import flask
-from flask import Flask, session, flash, render_template, redirect, url_for, request, send_file
+from flask import Flask, session, flash, render_template, redirect, url_for, request, send_file, jsonify, send_from_directory
 from functools import wraps
 from database.database import db, Users
 import io
@@ -89,14 +89,26 @@ def test():
 @app.route("/image/<int:movie_id>")
 def get_poster(movie_id):
     poster = Posters.query.filter_by(movie_id=movie_id).first()
-    image = io.BytesIO(poster.image_data)
-    return send_file(image, mimetype='image/jpeg')
+    if poster is not None:
+        image = io.BytesIO(poster.image_data)
+        return send_file(image, mimetype='image/jpeg')
+    else:
+        return send_from_directory("static", "blank.jpg")
 
 @app.route("/title/<int:movie_id>")
 def get_title(movie_id):
     movie = Movies.query.filter_by(id=movie_id).first()
     return movie.name
 
+@app.route("/new_releases")
+def get_new_releases():
+    new_releases = Movies.query.order_by(Movies.date.desc()).limit(10).all()
+    nr_list = []
+    for nr in new_releases:
+        print(nr.id)
+        poster_url = url_for('get_poster', movie_id=nr.id)
+        nr_list.append({"id": nr.id, "name": nr.name, "date": nr.date, "rating": nr.rating, "desc": nr.description, "poster_url": poster_url})
+    return jsonify(nr_list)
 @app.route("/random_poster")
 def get_random_poster():
     poster = Posters.query.order_by(db.func.random()).first()
