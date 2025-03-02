@@ -1,12 +1,15 @@
 import flask
+import os
 from flask import Flask, session, flash, render_template, redirect, url_for, request, send_file
 from functools import wraps
 from database.database import db, Users
 import io
 
 app = Flask(__name__)
-database_path = r"C:\Users\pablo\PycharmProjects\Group3\database\sqlite_N=100_seed=42.db"
-app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{database_path}"
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))  # Récupère le dossier du projet
+DB_PATH = os.path.join(BASE_DIR, "database", "sqlite_N=100_seed=42.db")
+
+app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{DB_PATH}"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECRET_KEY'] = "super secret key"
 db.init_app(app)

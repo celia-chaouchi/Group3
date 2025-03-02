@@ -40,7 +40,7 @@ class Genres(db.Model):
 class Languages(db.Model):
     __tablename__ = 'languages'
 
-    movie_id = db.Column(db.Integer, db.ForeignKey('movies.id'), prmiary_key=True,nullable=False)
+    movie_id = db.Column(db.Integer, db.ForeignKey('movies.id'), primary_key=True,nullable=False)
     type = db.Column(db.String, nullable=False)
     language = db.Column(db.String, primary_key=True, nullable=False)
 
