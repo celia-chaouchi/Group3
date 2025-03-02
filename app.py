@@ -1,4 +1,5 @@
 import flask
+import os
 from flask import Flask, session, flash, render_template, redirect, url_for, request, send_file
 from functools import wraps
 from database.database import db, Users
@@ -11,7 +12,7 @@ DB_PATH = os.path.join(BASE_DIR, "database", "sqlite_N=100_seed=42.db")
 app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{DB_PATH}"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECRET_KEY'] = "super secret key"
-db.init_app(app
+db.init_app(app)
 with app.test_request_context():
     from database.models import Movies, Posters
 
