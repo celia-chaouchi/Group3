@@ -210,40 +210,35 @@ body{
     display: flex;
     flex-wrap: wrap;
     margin: 10%;
-    height: 500px;
     /* justify-content: center; */
     background-color: #2a2a2a;
 }
 
 .movie-card{
-    width: 200px;
-    height: 300px;
+    display: flex;
     margin: 20px;
-    position: relative;
 }
 
 .movie-card img{
     width: 200px;
     height: 300px;
-    object-fit: cover;
+    margin-right: 50px;
+}
+
+.movie-info{
+    display: flex;
+    flex-direction: column;
+    margin-right: 30px;
 }
 
 .movie-title{
-    position: absolute;
-    width: 400px;
-    margin-left: 30%;
-    font-size: 20px;
+
+    font-size: 30px;
     font-weight: bold;
-    margin-top: 10px;
     color: lightgrey;
 }
 
 .movie-genre{
-    top: 10%;
-    left: 200px;
-    position: absolute;
-    width: 400px;
-    margin-left: 30%;
     font-size: 20px;
     font-weight: bolder;
     margin-top: 10px;
@@ -251,11 +246,6 @@ body{
 }
 
 .movie-year{
-    top: 20%;
-    left: 200px;
-    position: absolute;
-    width: 400px;
-    margin-left: 30%;
     font-size: 20px;
     font-weight: bolder;
     margin-top: 10px;
@@ -263,18 +253,41 @@ body{
 }
 
 .movie-description{
-    top: 30%;
-    left: 200px;
-    position: absolute;
-    width: 400px;
-    margin-left: 30%;
     font-size: 20px;
     margin-top: 10px;
     color: lightgrey;
 }
 
+.movie-actors {
+    font-size: 20px;
+    margin-top: 10px;
+    color: gray;
+}
+
+.movie-language {
+    font-size: 20px;
+    margin-top: 10px;
+    color: lightgray;
+}
+
+.movie-studio {
+    font-size: 20px;
+    margin-top: 10px;
+    padding: 0 5px;
+    background-color: #ff3535;
+    border-radius: 5px;
+    color: white;
+}
+
+.movie-crew {
+    font-size: 15px;
+    margin-top: 10px;
+    color: gray;
+}
+
 .movie-rating{
     margin-top: 20px;
+    margin-right: 50px;
     top: 10px;
     right: 10px;
     background-color: goldenrod;
