@@ -3,8 +3,9 @@ from flask import Flask, session, flash, render_template, redirect, url_for, req
 import os
 import sqlite3
 from functools import wraps
-from database.database import db, Users
+from database.database import db
 import io
+from sqlalchemy import inspect
 
 app = Flask(__name__)
 DATABASE = "sqlite_N=100_seed=42.db"
@@ -17,7 +18,12 @@ app.config['SECRET_KEY'] = "super_secret_key"
 db.init_app(app)
 with app.test_request_context():
     from database.models import Movies, Posters, Genres, Actors, Countries, Crew, Languages, Releases, Studios, Themes, Trailers, Users
-
+    inspector = inspect(db.engine)
+    if not inspector.has_table('users'):
+        Users.__table__.create(db.engine)
+        print("Table Users créée.")
+    else:
+        print("La table Users existe déjà.")
 
 
 def login_required(f):
@@ -55,16 +61,16 @@ def register():
         username = request.form["username"]
         password = request.form["password"]
 
-        conn = get_db()
-        cursor = conn.cursor()
-
-        try:
-            cursor.execute("INSERT INTO users (username, password) VALUES (?, ?)", (username, password))
-            conn.commit()
-            return redirect(url_for("login"))
-        except sqlite3.IntegrityError:
+        # Vérifier si l'utilisateur existe déjà
+        existing_user = Users.query.filter_by(username=username).first()
+        if existing_user:
             return "Erreur : Ce nom d'utilisateur existe déjà."
 
+        # Créer un nouvel utilisateur
+        new_user = Users(username=username, password=password)
+        db.session.add(new_user)
+        db.session.commit()
+        return redirect(url_for("login"))
     return render_template("show_register.html.jinja2")
 
 
@@ -75,17 +81,14 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
 
-        conn = get_db()
-        cursor = conn.cursor()
-        cursor.execute("SELECT id FROM users WHERE username = ? AND password = ?", (username, password))
-        user = cursor.fetchone()
+        # Requête avec SQLAlchemy pour vérifier l'utilisateur
+        user = Users.query.filter_by(username=username, password=password).first()
 
         if user:
-            session["user_id"] = user["id"]
-            return redirect(url_for("index"))
+            session["user_id"] = user.username  # Ici, on utilise le username comme identifiant
+            return redirect(url_for("home"))
         else:
             return render_template("show_login.html.jinja2", error="Nom d'utilisateur ou mot de passe incorrect.")
-
     return render_template("show_login.html.jinja2")
 
 @app.route("/logout")

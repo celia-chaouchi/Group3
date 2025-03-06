@@ -78,6 +78,7 @@ class Trailers(db.Model):
     video_data = db.Column(db.LargeBinary, primary_key=True, nullable=True)
 
 class Users(db.Model):
+    __tablename__ = 'users'
 
-    user_id = db.Column(db.String, primary_key=True, nullable=False)
+    username = db.Column(db.String, primary_key=True, nullable=False)
     password = db.Column(db.String, nullable=False)
