@@ -1,0 +1,71 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&family=Sigmar&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@100..900&family=Sigmar&display=swap" rel="stylesheet">
+    <title>F'ILM(T)</title>
+</head>
+<body>
+<div class="navbar">
+    <div class="navbar-container">
+        <div class="logo-container"><h1 class="logo">F'ILM(T)</h1></div>
+        <div class="menu-container">
+            <ul class="menu-list">
+                <li><a href="show_home.html.jinja2" class="menu-list-button">Home</a></li>
+                <li><a href="movie.html.jinja2" class="menu-list-button">Movies</a></li>
+                <li><a href="#" class="menu-list-button">Series</a></li>
+                <li><a href="#" class="menu-list-button">About</a></li>
+                <li><a href="#" class="menu-list-button">Contact</a></li>
+            </ul>
+        </div>
+            <div class="profile-container">
+                <div class="profile-text-container">
+                    <div class="button">
+                     <a href="#" class="profile-text">Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="content-container">
+            <div class="movie-list-container">
+                <div class="movie-list2" id="mList"></div>
+            </div>
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                    fetch("/list_movies")
+                        .then(response => response.json())
+                        .then(m_data => {
+                            let mList = document.getElementById("mList");
+                            mList.innerHTML = "";
+
+                            m_data.forEach(movie => {
+                                let movieItem = document.createElement("div");
+                                movieItem.classList.add("movie-sheet");
+
+                                movieItem.innerHTML = `
+                                    <img class="movie-sheet-img" src="${movie.poster_url}" alt="">
+                                    <span class="movie-sheet-title">${movie.name}</span>
+                                    <p class="movie-sheet-description">${movie.desc}</p>
+                                    <button class="movie-sheet-button" onclick="window.location.href='/movie/${movie.id}'">More informations</button>
+                                `;
+
+                                    mList.appendChild(movieItem);
+                            });
+                        })
+                        .catch(error => console.error("Errror while loading the list", error));
+                });
+            </script>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

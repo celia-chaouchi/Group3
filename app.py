@@ -144,5 +144,18 @@ def get_movie(movie_id):
     actor_list = [{"name": actor.name, "role": actor.role} for actor in actors]
     return flask.render_template("movie.html.jinja2", releases=release_list, themes=theme_list, countries=country_list, languages=language_list, studio=studio_list, crew = crew_list, genres=genre_list, actors=actor_list,movie=movie, movie_id=movie_id, title=movie.name, date=movie.date, desc=movie.description, rating=movie.rating)
 
+@app.route("/list_movies")
+def get_movies():
+    movies = Movies.query.all()
+    movie_list = []
+    for movie in movies:
+        poster_url = url_for('get_poster', movie_id=movie.id)
+        movie_list.append({"id": movie.id, "name": movie.name, "date": movie.date, "rating": movie.rating, "desc": movie.description, "poster_url": poster_url})
+    return jsonify(movie_list)
+
+@app.route("/movies")
+def movies():
+    return flask.render_template("list.html.jinja2")
+
 if __name__ == "__main__":
     app.run()
