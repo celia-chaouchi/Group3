@@ -7,8 +7,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&family=Sigmar&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@100..900&family=Sigmar&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&family=Sigmar&display=swap"
+          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@100..900&family=Sigmar&display=swap"
+          rel="stylesheet">
     <title>F'ILM(T)</title>
 </head>
 <body>
@@ -24,47 +26,130 @@
                 <li><a href="#" class="menu-list-button">Contact</a></li>
             </ul>
         </div>
-            <div class="profile-container">
-                <div class="profile-text-container">
-                    <div class="button">
-                     <a href="#" class="profile-text">Profile</a>
-                    </div>
+        <div class="profile-container">
+            <div class="profile-text-container">
+                <div class="button">
+                    <a href="#" class="profile-text">Profile</a>
                 </div>
             </div>
         </div>
     </div>
-    <div class="container">
-        <div class="content-container">
-            <div class="movie-list-container">
-                <div class="movie-list2" id="mList"></div>
-            </div>
-            <script>
-                document.addEventListener("DOMContentLoaded", function() {
-                    fetch("/list_movies")
+</div>
+<div class="container">
+    <div class="content-container">
+        <form id="filterForm" method="GET" action="/list_movies">
+            <label for="release_year">Release year :</label>
+            <input type="number" name="release_year" id="release_year" placeholder="Ex: 2020">
+
+            <label for="release_type">Release type :</label>
+            <select name="release_type" id="release_type">
+                <option value="">All</option>
+                <option value="Theatrical">Theatrical</option>
+                <option value="TV">TV</option>
+                <option value="Premiere">Premiere</option>
+                <option value="Physical">Physical</option>
+                <option value="Digital">Digital</option>
+            </select>
+
+            <label for="rating">Min. Rating :</label>
+            <input type="number" name="rating" id="rating" step="0.1" min="0" max="5">
+
+            <label for="duration">Duration (minutes) :</label>
+            <input type="number" name="duration" id="duration" min="1">
+
+            <label for="genre">Genre :</label>
+            <select name="genre" id="genre">
+                <option value="">All</option>
+                <option value="Action">Action</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Animation">Animation</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Documentary">Documentary</option>
+                <option value="Drama">Drama</option>
+                <option value="Family">Family</option>
+                <option value="History">History</option>
+                <option value="Horror">Horror</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Romance">Romance</option>
+                <option value="Science Fiction">Science Fiction</option>
+                <option value="TV Movie">TV Movie</option>
+                <option value="Thriller">Thriller</option>
+            </select>
+
+            <label for="country">Country :</label>
+            <input type="text" name="country" id="country" placeholder="Ex: France">
+
+            <label for="studio">Studio :</label>
+            <input type="text" name="studio" id="studio" placeholder="Ex: Warner Bros">
+
+            <label for="director">Director :</label>
+            <input type="text" name="director" id="director" placeholder="Ex: Steven Spielberg">
+
+            <label for="crew_name">Name (crew) :</label>
+            <input type="text" name="crew_name" id="crew_name" placeholder="Ex: John Doe">
+
+            <label for="crew_role">Role (crew) :</label>
+            <input type="text" name="crew_role" id="crew_role" placeholder="Ex: Scénariste">
+
+            <label for="actor">Actor :</label>
+            <input type="text" name="actor" id="actor" placeholder="Ex: Leonardo DiCaprio">
+
+            <label for="role">Role :</label>
+            <input type="text" name="role" id="role" placeholder="Ex: Jack Dawson">
+
+            <label for="language">Language :</label>
+            <input type="text" name="language" id="language" placeholder="Ex: Anglais">
+
+            <label for="theme">Theme :</label>
+            <input type="text" name="theme" id="theme" placeholder="Ex: Science-fiction">
+
+            <button type="submit">Filter</button>
+        </form>
+        <div class="movie-list-container">
+            <div class="movie-list2" id="mList"></div>
+        </div>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                function loadMovies(filters = {}) {
+                    let queryString = new URLSearchParams(filters).toString();
+                    fetch(`/list_movies?${queryString}`)
                         .then(response => response.json())
                         .then(m_data => {
                             let mList = document.getElementById("mList");
                             mList.innerHTML = "";
-
                             m_data.forEach(movie => {
                                 let movieItem = document.createElement("div");
                                 movieItem.classList.add("movie-sheet");
-
                                 movieItem.innerHTML = `
-                                    <img class="movie-sheet-img" src="${movie.poster_url}" alt="">
-                                    <span class="movie-sheet-title">${movie.name}</span>
-                                    <p class="movie-sheet-description">${movie.desc}</p>
-                                    <button class="movie-sheet-button" onclick="window.location.href='/movie/${movie.id}'">More informations</button>
-                                `;
-
-                                    mList.appendChild(movieItem);
+                            <img class="movie-sheet-img" src="${movie.poster_url}" alt="">
+                            <span class="movie-sheet-title">${movie.name}</span>
+                            <p class="movie-sheet-description">${movie.desc}</p>
+                            <button class="movie-sheet-button" onclick="window.location.href='/movie/${movie.id}'">More informations</button>
+                        `;
+                                mList.appendChild(movieItem);
                             });
                         })
-                        .catch(error => console.error("Errror while loading the list", error));
+                        .catch(error => console.error("Erreur de chargement des films", error));
+                }
+
+                document.getElementById("filterForm").addEventListener("submit", function (event) {
+                    event.preventDefault(); // Empêche le rechargement de la page
+                    let formData = new FormData(this);
+                    let filters = {};
+                    formData.forEach((value, key) => {
+                        if (value.trim() !== "") {
+                            filters[key] = value;
+                        }
+                    });
+                    loadMovies(filters);
                 });
-            </script>
-        </div>
+
+                // Charger les films au démarrage
+                loadMovies();
+            });
+        </script>
     </div>
+</div>
 </div>
 
 </body>
