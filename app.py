@@ -1,17 +1,19 @@
 import flask
 from flask import Flask, session, flash, render_template, redirect, url_for, request, send_file, jsonify, send_from_directory
 import os
+import sqlite3
 from functools import wraps
 from database.database import db, Users
 import io
 
 app = Flask(__name__)
+DATABASE = "sqlite_N=100_seed=42.db"
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))  
 DB_PATH = os.path.join(BASE_DIR, "database", "sqlite_N=100_seed=42.db")
 
 app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{DB_PATH}"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.config['SECRET_KEY'] = "super secret key"
+app.config['SECRET_KEY'] = "super_secret_key"
 db.init_app(app)
 with app.test_request_context():
     from database.models import Movies, Posters, Genres, Actors, Countries, Crew, Languages, Releases, Studios, Themes, Trailers, Users
@@ -42,44 +44,54 @@ def index():
 def welcome():
     return flask.render_template("show_welcome.html.jinja2")
 
+def get_db():
+    conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
+    return conn
 
-@app.route("/login", methods=['GET', 'POST'])
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+
+        conn = get_db()
+        cursor = conn.cursor()
+
+        try:
+            cursor.execute("INSERT INTO users (username, password) VALUES (?, ?)", (username, password))
+            conn.commit()
+            return redirect(url_for("login"))
+        except sqlite3.IntegrityError:
+            return "Erreur : Ce nom d'utilisateur existe déjà."
+
+    return render_template("show_register.html.jinja2")
+
+
+
+@app.route("/login", methods=["GET", "POST"])
 def login():
-    error = None
-    if request.method == 'POST':
-        if request.form['user_id'] == 'admin' and request.form['password'] == 'admin':
-            session['logged_in'] = True
-            flash('Welcome Admin')
-            return redirect(url_for('admin'))
-        elif request.form['user_id'] not in Users:
-            error = 'Invalid Credentials. Please try again.'
-        elif Users[request.form['user_id']] != request.form['password']:
-            error = 'Invalid Credentials. Please try again.'
-        else:
-            session['logged_in'] = True
-            flash('You were just logged in')
-            return redirect(url_for('home'))
-    return flask.render_template('show_login.html.jinja2', error=error)
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
 
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute("SELECT id FROM users WHERE username = ? AND password = ?", (username, password))
+        user = cursor.fetchone()
+
+        if user:
+            session["user_id"] = user["id"]
+            return redirect(url_for("index"))
+        else:
+            return render_template("show_login.html.jinja2", error="Nom d'utilisateur ou mot de passe incorrect.")
+
+    return render_template("show_login.html.jinja2")
 
 @app.route("/logout")
-@login_required
 def logout():
-    session.pop('logged_in', None)
-    flash('You were just logged out')
-    return redirect(url_for('welcome'))
-
-@app.route("/register", methods=['GET', 'POST'])
-def register():
-    error = None
-    if request.method == 'POST':
-        if request.form['user_id'] in Users:
-            error = 'User already exists'
-        else:
-            Users[request.form['user_id']] = request.form['password']
-            flash('You were successfully registered')
-            return redirect(url_for('login'))
-    return flask.render_template('show_register.html.jinja2', error=error)
+    session.pop("user_id", None)
+    return redirect(url_for("login"))
 
 @app.route("/test")
 def test():
@@ -204,6 +216,34 @@ def get_movies():
         })
 
     return jsonify(movie_list)
+
+@app.route("/movie/<int:movie_id>", methods=["GET", "POST"])
+def movie_detail(movie_id):
+    conn = get_db()
+    cursor = conn.cursor()
+
+    if request.method == "POST" and "user_id" in session:
+        rating = request.form["rating"]
+        comment = request.form["comment"]
+        user_id = session["user_id"]
+
+        cursor.execute(
+            "INSERT INTO reviews (user_id, movie_id, rating, comment) VALUES (?, ?, ?, ?)",
+            (user_id, movie_id, rating, comment),
+        )
+        conn.commit()
+
+    cursor.execute("SELECT name, desc FROM movies WHERE id = ?", (movie_id,))
+    movie = cursor.fetchone()
+
+    cursor.execute(
+        "SELECT users.username, rating, comment FROM reviews JOIN users ON reviews.user_id = users.id WHERE movie_id = ?",
+        (movie_id,),
+    )
+    reviews = cursor.fetchall()
+
+    return render_template("movie.html.jinja2", movie=movie, reviews=reviews)
+
 
 @app.route("/movies")
 def movies():
