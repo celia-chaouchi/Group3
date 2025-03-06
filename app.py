@@ -40,16 +40,12 @@ def index():
 
 @app.route("/welcome")
 def welcome():
-    res = Movies.query.all()
-    for r in res:
-        print(r.id)
     return flask.render_template("show_welcome.html.jinja2")
 
 
 @app.route("/login", methods=['GET', 'POST'])
 def login():
     error = None
-    print(Users)
     if request.method == 'POST':
         if request.form['user_id'] == 'admin' and request.form['password'] == 'admin':
             session['logged_in'] = True
@@ -105,13 +101,22 @@ def get_title(movie_id):
 
 @app.route("/new_releases")
 def get_new_releases():
-    new_releases = Movies.query.order_by(Movies.date.desc()).limit(10).all()
+    new_releases = Movies.query.order_by(Movies.date.asc()).limit(10).all()
     nr_list = []
     for nr in new_releases:
         print(nr.id)
         poster_url = url_for('get_poster', movie_id=nr.id)
         nr_list.append({"id": nr.id, "name": nr.name, "date": nr.date, "rating": nr.rating, "desc": nr.description, "poster_url": poster_url})
     return jsonify(nr_list)
+@app.route("/rating")
+def get_ratings():
+    ratings = Movies.query.order_by(Movies.rating.desc()).limit(10).all()
+    rg_list = []
+    for rg in ratings:
+        print(rg.id)
+        poster_url = url_for('get_poster', movie_id=rg.id)
+        rg_list.append({"id": rg.id, "name": rg.name, "date": rg.date, "rating": rg.rating, "desc": rg.description, "poster_url": poster_url})
+    return jsonify(rg_list)
 @app.route("/random_poster")
 def get_random_poster():
     poster = Posters.query.order_by(db.func.random()).first()
