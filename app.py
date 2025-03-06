@@ -144,5 +144,73 @@ def get_movie(movie_id):
     actor_list = [{"name": actor.name, "role": actor.role} for actor in actors]
     return flask.render_template("movie.html.jinja2", releases=release_list, themes=theme_list, countries=country_list, languages=language_list, studio=studio_list, crew = crew_list, genres=genre_list, actors=actor_list,movie=movie, movie_id=movie_id, title=movie.name, date=movie.date, desc=movie.description, rating=movie.rating)
 
+
+@app.route("/list_movies")
+def get_movies():
+    query = Movies.query
+
+    # Récupération des paramètres GET
+    release_year = request.args.get("release_year", type=int)
+    release_type = request.args.get("release_type", type=str)
+    rating = request.args.get("rating", type=float)
+    duration = request.args.get("duration", type=int)
+    genre = request.args.get("genre", type=str)
+    country = request.args.get("country", type=str)
+    studio = request.args.get("studio", type=str)
+    director = request.args.get("director", type=str)
+    crew_name = request.args.get("crew_name", type=str)
+    crew_role = request.args.get("crew_role", type=str)
+    actor = request.args.get("actor", type=str)
+    role = request.args.get("role", type=str)
+    language = request.args.get("language", type=str)
+    theme = request.args.get("theme", type=str)
+
+    # Appliquer les filtres dynamiquement
+    if release_year:
+        query = query.filter(Movies.date == release_year)
+    if rating:
+        query = query.filter(Movies.rating >= rating)
+    if duration:
+        query = query.filter(Movies.minute >= duration)
+
+    if genre:
+        query = query.join(Genres).filter(Genres.genre == genre)
+    if country:
+        query = query.join(Countries).filter(Countries.country == country)
+    if studio:
+        query = query.join(Studios).filter(Studios.studio == studio)
+    if director:
+        query = query.join(Crew).filter(Crew.role == "Director", Crew.name == director)
+    if crew_name:
+        query = query.join(Crew).filter(Crew.name == crew_name)
+    if crew_role:
+        query = query.join(Crew).filter(Crew.role == crew_role)
+    if actor:
+        query = query.join(Actors).filter(Actors.name == actor)
+    if role:
+        query = query.join(Actors).filter(Actors.role == role)
+    if language:
+        query = query.join(Languages).filter(Languages.language == language)
+    if theme:
+        query = query.join(Themes).filter(Themes.theme == theme)
+
+    # Récupérer les films filtrés
+    movies = query.all()
+
+    movie_list = []
+    for movie in movies:
+        poster_url = url_for('get_poster', movie_id=movie.id)
+        movie_list.append({
+            "id": movie.id, "name": movie.name, "date": movie.date,
+            "rating": movie.rating, "desc": movie.description,
+            "poster_url": poster_url
+        })
+
+    return jsonify(movie_list)
+
+@app.route("/movies")
+def movies():
+    return flask.render_template("list.html.jinja2")
+
 if __name__ == "__main__":
     app.run()
