@@ -413,3 +413,40 @@ body{
 .movie-sheet:hover .movie-sheet-button{
     opacity: 1;
 }
+
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    background-color: #2a2a2a;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.login-container h1 {
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+.login-container .btn {
+    background-color: #ff3535;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+.login-container .btn:hover {
+    background-color: #e02b2b;
+}
