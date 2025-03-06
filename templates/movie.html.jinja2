@@ -62,6 +62,7 @@
                            {{ c.name }} ({{ c.role }}){% if not loop.last %}, {% endif %}
                     {% endfor %}
                 </p>
+                <span class="movie-theme">Themes : {{ themes | join(", ") }}</span>
             </div>
         </div>
     </div>
