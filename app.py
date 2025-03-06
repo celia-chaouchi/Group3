@@ -149,7 +149,6 @@ def get_movie(movie_id):
 def get_movies():
     query = Movies.query
 
-    # Récupération des paramètres GET
     release_year = request.args.get("release_year", type=int)
     release_type = request.args.get("release_type", type=str)
     rating = request.args.get("rating", type=float)
@@ -165,7 +164,6 @@ def get_movies():
     language = request.args.get("language", type=str)
     theme = request.args.get("theme", type=str)
 
-    # Appliquer les filtres dynamiquement
     if release_year:
         query = query.filter(Movies.date == release_year)
     if rating:
@@ -194,7 +192,6 @@ def get_movies():
     if theme:
         query = query.join(Themes).filter(Themes.theme == theme)
 
-    # Récupérer les films filtrés
     movies = query.all()
 
     movie_list = []

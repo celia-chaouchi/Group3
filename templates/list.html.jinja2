@@ -133,7 +133,7 @@
                 }
 
                 document.getElementById("filterForm").addEventListener("submit", function (event) {
-                    event.preventDefault(); // Empêche le rechargement de la page
+                    event.preventDefault();
                     let formData = new FormData(this);
                     let filters = {};
                     formData.forEach((value, key) => {
@@ -144,7 +144,6 @@
                     loadMovies(filters);
                 });
 
-                // Charger les films au démarrage
                 loadMovies();
             });
         </script>
