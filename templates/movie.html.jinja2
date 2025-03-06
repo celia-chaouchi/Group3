@@ -32,13 +32,37 @@
     </div>
     <div class="movie-container">
         <div class="movie-card">
-            <img class="movie-poster" src="{{ url_for('get_poster', movie_id=movie_id) }}" alt="">
-            <span class="movie-title">{{ title }}</span>
-            <span class="movie-year">{{ date }}</span>
-            <span class="movie-genre">{{ genres | join(", ") }}</span>
-            <p class="movie-description">{{ desc }}</p>
-            <div class="movie-rating">
-                <span class="rating">Rating: {{ rating }}/5</span>
+            <div class="movie-left">
+                <img class="movie-poster" src="{{ url_for('get_poster', movie_id=movie_id) }}" alt="">
+                <div class="movie-rating">
+                    <span class="rating">Rating: {{ rating }}/5</span>
+                </div>
+            </div>
+            <div class="movie-info">
+                <span class="movie-title">{{ title }}</span>
+                <span class="movie-genre">{{ genres | join(", ") }}</span>
+                <span class="movie-year">{{ date }}</span>
+                <p class="movie-description">{{ desc }}</p>
+                <p class="movie-actors">
+                    Starring:
+                    {% for actor in actors %}
+                        {{ actor.name }} ({{ actor.role }}){% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                <p class="movie-language">
+                    {% for l in languages %}
+                        {{ l.type }} : {{ l.language }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                    ({{ countries | join(", ") }})
+                </p>
+                <span class="movie-studio">Studio : {{ studio | join(", ") }}</span>
+                <p class="movie-crew">
+                    Thanks to
+                    {%  for c in crew %}
+                           {{ c.name }} ({{ c.role }}){% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                <span class="movie-theme">Themes : {{ themes | join(", ") }}</span>
             </div>
         </div>
     </div>

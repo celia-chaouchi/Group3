@@ -14,7 +14,7 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECRET_KEY'] = "super secret key"
 db.init_app(app)
 with app.test_request_context():
-    from database.models import Movies, Posters, Genres
+    from database.models import Movies, Posters, Genres, Actors, Countries, Crew, Languages, Releases, Studios, Themes, Trailers, Users
 
 
 
@@ -127,8 +127,22 @@ def get_random_poster():
 def get_movie(movie_id):
     movie = Movies.query.filter_by(id=movie_id).first()
     genres = Genres.query.filter_by(movie_id=movie_id).all()
+    actors = Actors.query.filter_by(movie_id=movie_id).all()
+    crew = Crew.query.filter_by(movie_id=movie_id).all()
+    languages = Languages.query.filter_by(movie_id=movie_id).all()
+    studios = Studios.query.filter_by(movie_id=movie_id).all()
+    countries = Countries.query.filter_by(movie_id=movie_id).all()
+    themes = Themes.query.filter_by(movie_id=movie_id).all()
+    releases = Releases.query.filter_by(movie_id=movie_id).all()
+    country_list = [country.country for country in countries]
+    theme_list = [theme.theme for theme in themes]
+    release_list = [{"country": release.country, "date": release.date, "type": release.type, "rating": release.rating} for release in releases]
+    studio_list = [studio.studio for studio in studios]
+    language_list = [{"type": lang.type, "language": lang.language} for lang in languages]
+    crew_list = [{"role": c.role, "name": c.name} for c in crew]
     genre_list = [genre.genre for genre in genres]
-    return flask.render_template("movie.html.jinja2", genres=genre_list, movie=movie, movie_id=movie_id, title=movie.name, date=movie.date, desc=movie.description, rating=movie.rating)
+    actor_list = [{"name": actor.name, "role": actor.role} for actor in actors]
+    return flask.render_template("movie.html.jinja2", releases=release_list, themes=theme_list, countries=country_list, languages=language_list, studio=studio_list, crew = crew_list, genres=genre_list, actors=actor_list,movie=movie, movie_id=movie_id, title=movie.name, date=movie.date, desc=movie.description, rating=movie.rating)
 
 if __name__ == "__main__":
     app.run()

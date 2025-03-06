@@ -77,3 +77,7 @@ class Trailers(db.Model):
     movie_id = db.Column(db.Integer, db.ForeignKey('movies.id'), primary_key=True, nullable=False)
     video_data = db.Column(db.LargeBinary, primary_key=True, nullable=True)
 
+class Users(db.Model):
+
+    user_id = db.Column(db.String, primary_key=True, nullable=False)
+    password = db.Column(db.String, nullable=False)
