@@ -101,7 +101,7 @@ def get_title(movie_id):
 
 @app.route("/new_releases")
 def get_new_releases():
-    new_releases = Movies.query.order_by(Movies.date.asc()).limit(10).all()
+    new_releases = Movies.query.order_by(Movies.date.desc()).limit(10).all()
     nr_list = []
     for nr in new_releases:
         print(nr.id)
