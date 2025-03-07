@@ -1,0 +1,50 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&family=Sigmar&display=swap"
+          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@100..900&family=Sigmar&display=swap"
+          rel="stylesheet">
+    <title>F'ILM(T)</title>
+</head>
+<body>
+<div class="navbar">
+    <div class="navbar-container">
+        <div class="logo-container"><h1 class="logo">F'ILM(T)</h1></div>
+        <div class="menu-container">
+            <ul class="menu-list">
+                <li><a href="/welcome" class="menu-list-button">Home</a></li>
+                <li><a href="/movies" class="menu-list-button">Movies</a></li>
+                <li><a href="#" class="menu-list-button">Series</a></li>
+                <li><a href="#" class="menu-list-button">About</a></li>
+                <li><a href="#" class="menu-list-button">Contact</a></li>
+            </ul>
+        </div>
+        <div class="profile-container">
+            <div class="profile-text-container">
+                <div class="button">
+                    <a href="#" class="profile-text">Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<h1>Ajouter un Film</h1>
+<form method="POST">
+    <input type="text" name="name" placeholder="Nom du film" required>
+    <input type="number" name="date" placeholder="Année" required>
+    <input type="text" name="tagline" placeholder="Tagline">
+    <textarea name="description" placeholder="Description"></textarea>
+    <input type="number" name="minute" placeholder="Durée (minutes)">
+    <input type="number" step="0.1" name="rating" placeholder="Note">
+    <button type="submit">Ajouter</button>
+</form>
+
+</body>
+</html>

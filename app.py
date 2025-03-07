@@ -37,6 +37,16 @@ def login_required(f):
 
     return wrap
 
+def admin_required(f):
+    @wraps(f)
+    def wrap(*args, **kwargs):
+        if 'user_id' in session and session["user_id"]=="admin":
+            return f(*args, **kwargs)
+        else:
+            flash('You need to login as admin first.')
+            return redirect(url_for('login'))
+
+    return wrap
 
 @app.route("/home")
 def home():
@@ -87,6 +97,10 @@ def login():
         if user:
             session["user_id"] = user.username  # Ici, on utilise le username comme identifiant
             return redirect(url_for("home"))
+        elif username=="admin" and password=="admin":
+            session["user_id"] = "admin"
+            print("admin", session)
+            return redirect(url_for("admin"))
         else:
             return render_template("show_login.html.jinja2", error="Nom d'utilisateur ou mot de passe incorrect.")
     return render_template("show_login.html.jinja2")
@@ -243,6 +257,56 @@ def movie_detail(movie_id):
 
     return render_template("movie.html.jinja2", movie=movie, reviews=reviews)
 
+@app.route("/admin")
+@admin_required
+def admin():
+    movies = Movies.query.all()
+    return render_template("admin.html.jinja2", movies=movies)
+
+@app.route("/add_movie", methods=["GET", "POST"])
+@admin_required
+def add_movie():
+    if request.method == "POST":
+        id = request.form["id"]
+        name = request.form["name"]
+        date = request.form["date"]
+        tagline = request.form["tagline"]
+        rating = request.form["rating"]
+        minute = request.form["minute"]
+        description = request.form["description"]
+
+        new_movie = Movies(id=id, name=name, date=date, rating=rating, description=description, tagline=tagline, minute=minute)
+        db.session.add(new_movie)
+        db.session.commit()
+        return redirect(url_for("admin"))
+
+    return render_template("add_movie.html.jinja2")
+
+@app.route("/edit_movie/<int:movie_id>", methods=["GET", "POST"])
+@admin_required
+def edit_movie(movie_id):
+    movie = Movies.query.filter_by(id=movie_id).first()
+
+    if request.method == "POST":
+        movie.name = request.form["name"]
+        movie.date = request.form["date"]
+        movie.tagline = request.form["tagline"]
+        movie.rating = request.form["rating"]
+        movie.minute = request.form["minute"]
+        movie.description = request.form["description"]
+
+        db.session.commit()
+        return redirect(url_for("admin"))
+
+    return render_template("edit_movie.html.jinja2", movie=movie)
+
+@app.route("/delete_movie/<int:movie_id>")
+@admin_required
+def delete_movie(movie_id):
+    movie = Movies.query.filter_by(id=movie_id).first()
+    db.session.delete(movie)
+    db.session.commit()
+    return redirect(url_for("admin"))
 
 @app.route("/movies")
 def movies():
