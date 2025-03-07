@@ -3,21 +3,21 @@
     <title>Flask Intro - register page</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="static/bootstrap.min.css" rel="stylesheet" media="screen">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   </head>
   <body>
+    <body>
     <div class="container">
-      <h1>Please register</h1>
-      <br>
-      <form action="" method="post">
-        <input type="text" placeholder="Username" name="user_id" value="{{
-          request.form.username }}">
-         <input type="password" placeholder="Password" name="password" value="{{
-          request.form.password }}">
-        <input class="btn btn-default" type="submit" value="Register">
-      </form>
-      {% if error %}
-        <p class="error"><strong>Error:</strong> {{ error }}
-      {% endif %}
+        <h1>Créer un compte</h1>
+        <form action="" method="post">
+            <input type="text" placeholder="Nom d'utilisateur" name="username" required>
+            <input type="password" placeholder="Mot de passe" name="password" required>
+            <button type="submit">S'inscrire</button>
+        </form>
+        <p>Déjà un compte ? <a href="{{ url_for('login') }}">Connectez-vous</a></p>
     </div>
+</body>
+</html>
   </body>
 </html>
