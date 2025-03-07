@@ -48,7 +48,7 @@ def index():
 
 @app.route("/welcome")
 def welcome():
-    return flask.render_template("show_welcome.html.jinja2")
+    return flask.render_template("index.html.jinja2")
 
 def get_db():
     conn = sqlite3.connect(DATABASE)
@@ -95,10 +95,6 @@ def login():
 def logout():
     session.pop("user_id", None)
     return redirect(url_for("login"))
-
-@app.route("/test")
-def test():
-    return flask.render_template("index.html.jinja2")
 
 @app.route("/image/<int:movie_id>")
 def get_poster(movie_id):
