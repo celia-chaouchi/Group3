@@ -19,7 +19,9 @@ body{
     font-size: 0.9rem;
     font-weight: bold;
     text-decoration: none;
-    position:  relative;
+    align-items: center;
+    justify-content: center;
+
 
 }
 
@@ -52,6 +54,20 @@ body{
     font-family: 'Bebas Neue', sans-serif;
     font-size: 30px;
     color: #ff3535;
+}
+.logobtn{
+    flex: 1;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    color: #ff3535;
+    text-decoration: none;
+    padding: 10px 30px;
+    border: none;
+    cursor: pointer;
+    border-radius: 7px;
+    align-items: center;
+
+
 }
 
 .menu-container{
@@ -458,7 +474,6 @@ body{
     text-align: center;
 }
 
-/* Avis */
 .review-section {
     background-color: #222;
     padding: 20px;
@@ -499,7 +514,6 @@ body{
     background-color: #e55e00;
 }
 
-/* Liste des avis */
 .review-list {
     margin-top: 20px;
     padding: 20px;

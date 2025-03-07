@@ -71,12 +71,10 @@ def register():
         username = request.form["username"]
         password = request.form["password"]
 
-        # Vérifier si l'utilisateur existe déjà
         existing_user = Users.query.filter_by(username=username).first()
         if existing_user:
             return "Erreur : Ce nom d'utilisateur existe déjà."
 
-        # Créer un nouvel utilisateur
         new_user = Users(username=username, password=password)
         db.session.add(new_user)
         db.session.commit()
@@ -91,11 +89,10 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
 
-        # Requête avec SQLAlchemy pour vérifier l'utilisateur
         user = Users.query.filter_by(username=username, password=password).first()
 
         if user:
-            session["user_id"] = user.username  # Ici, on utilise le username comme identifiant
+            session["user_id"] = user.username
             return redirect(url_for("home"))
         elif username=="admin" and password=="admin":
             session["user_id"] = "admin"
