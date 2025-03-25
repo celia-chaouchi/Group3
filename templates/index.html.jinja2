@@ -111,61 +111,37 @@
                 });
             </script>
             <div class="movie-list-container">
-                <h1 class="movie-list-title">Latest releases</h1>
+                <h1 class="movie-list-title">Action genrein</h1>
                 <div class="movie-list-wrapper">
-                    <div class="movie-list">
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
-                            <span class="movie-list-item-title">Halo</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='halo.jpg') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                        <div class="movie-list-item">
-                            <img class="movie-list-item-img" src="{{ url_for('static', filename='cod.jpg') }}" alt="">
-                            <span class="movie-list-item-title">Call Of Dury MW3</span>
-                            <p class="movie-list-item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget nunc nec nunc tincidunt aliquam.</p>
-                            <button class="movie-list-item-button">More informations</button>
-                        </div>
-                    </div>
+                    <div class="movie-list" id="actList"></div>
                     <i class="fa-solid fa-chevron-right arrow"></i>
                 </div>
             </div>
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                    fetch("/action")
+                        .then(response => response.json())
+                        .then(act_data => {
+                            let actList = document.getElementById("actList");
+                            actList.innerHTML = "";
+
+                            act_data.forEach(movie => {
+                                let movieItem = document.createElement("div");
+                                movieItem.classList.add("movie-list-item");
+
+                                movieItem.innerHTML = `
+                                    <img class="movie-list-item-img" src="${movie.poster_url}" alt="">
+                                    <span class="movie-list-item-title">${movie.name}</span>
+                                    <p class="movie-list-item-description">${movie.desc}</p>
+                                    <button class="movie-list-item-button" onclick="window.location.href='/movie/${movie.id}'">More informations</button>
+                                `;
+
+                                    actList.appendChild(movieItem);
+                            });
+                        })
+                        .catch(error => console.error("Errror while loading Action genre movies", error));
+                });
+            </script>
             <div class="movie-list-container">
                 <h1 class="movie-list-title">Latest releases</h1>
                 <div class="movie-list-wrapper">
