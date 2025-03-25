@@ -6,11 +6,12 @@ from functools import wraps
 from database.database import db
 import io
 from sqlalchemy import inspect
+from datetime import date
 
 app = Flask(__name__)
 DATABASE = "sqlite_N=100_seed=42.db"
-BASE_DIR = os.path.abspath(os.path.dirname(__file__))  
-DB_PATH = os.path.join(BASE_DIR, "database", "sqlite_N=100_seed=42.db")
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+DB_PATH = os.path.join(BASE_DIR, "database", "sqlite_N=10000_seed=42.db")
 
 app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{DB_PATH}"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
@@ -71,10 +72,12 @@ def register():
         username = request.form["username"]
         password = request.form["password"]
 
+        # Vérifier si l'utilisateur existe déjà
         existing_user = Users.query.filter_by(username=username).first()
         if existing_user:
             return "Erreur : Ce nom d'utilisateur existe déjà."
 
+        # Créer un nouvel utilisateur
         new_user = Users(username=username, password=password)
         db.session.add(new_user)
         db.session.commit()
@@ -89,10 +92,11 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
 
+        # Requête avec SQLAlchemy pour vérifier l'utilisateur
         user = Users.query.filter_by(username=username, password=password).first()
 
         if user:
-            session["user_id"] = user.username
+            session["user_id"] = user.username  # Ici, on utilise le username comme identifiant
             return redirect(url_for("home"))
         elif username=="admin" and password=="admin":
             session["user_id"] = "admin"
@@ -123,13 +127,25 @@ def get_title(movie_id):
 
 @app.route("/new_releases")
 def get_new_releases():
-    new_releases = Movies.query.order_by(Movies.date.desc()).limit(10).all()
+    current_year = date.today().year
+    new_releases = Movies.query.filter(Movies.date <= current_year).order_by(Movies.date.desc()).limit(10).all()
     nr_list = []
     for nr in new_releases:
-        print(nr.id)
         poster_url = url_for('get_poster', movie_id=nr.id)
         nr_list.append({"id": nr.id, "name": nr.name, "date": nr.date, "rating": nr.rating, "desc": nr.description, "poster_url": poster_url})
     return jsonify(nr_list)
+
+@app.route("/action")
+def get_action():
+    action = Genres.query.filter_by(genre="Action").limit(10).all()
+    action_list = []
+    for genre in action:
+        movie = Movies.query.get(genre.movie_id)
+        if movie:
+            poster_url = url_for('get_poster', movie_id=movie.id)
+            action_list.append({"id": movie.id, "name": movie.name, "date": movie.date, "rating": movie.rating, "desc": movie.description, "poster_url": poster_url})
+    return jsonify(action_list)
+
 @app.route("/rating")
 def get_ratings():
     ratings = Movies.query.order_by(Movies.rating.desc()).limit(10).all()
