@@ -7,6 +7,7 @@ from database.database import db
 import io
 from sqlalchemy import inspect
 from datetime import date
+from sqlalchemy.sql import func
 
 app = Flask(__name__)
 DATABASE = "sqlite_N=100_seed=42.db"
@@ -155,11 +156,11 @@ def get_ratings():
         poster_url = url_for('get_poster', movie_id=rg.id)
         rg_list.append({"id": rg.id, "name": rg.name, "date": rg.date, "rating": rg.rating, "desc": rg.description, "poster_url": poster_url})
     return jsonify(rg_list)
-@app.route("/random_poster")
-def get_random_poster():
-    poster = Posters.query.order_by(db.func.random()).first()
-    image = io.BytesIO(poster.image_data)
-    return send_file(image, mimetype='image/jpeg')
+@app.route("/random_movie")
+def get_random_movie():
+    random_movie = Movies.query.order_by(func.random()).first()
+    poster_url = url_for('get_poster', movie_id=random_movie.id)
+    return jsonify({"id": random_movie.id, "name": random_movie.name, "date": random_movie.date, "rating": random_movie.rating, "desc": random_movie.description, "poster_url": poster_url})
 
 @app.route("/movie/<int:movie_id>")
 def get_movie(movie_id):
