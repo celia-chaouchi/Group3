@@ -69,7 +69,7 @@
                 <h1 class="movie-list-title">Latest releases</h1>
                 <div class="movie-list-wrapper">
                     <div class="movie-list" id="nrList"></div>
-                    <i class="fa-solid fa-chevron-right arrow"></i>
+                    <div class="fa-solid fa-chevron-right arrow"></div>
                 </div>
             </div>
             <script>
@@ -101,7 +101,7 @@
                 <h1 class="movie-list-title">Best ratings</h1>
                 <div class="movie-list-wrapper">
                     <div class="movie-list" id="rgList"></div>
-                    <i class="fa-solid fa-chevron-right arrow"></i>
+                    <div class="fa-solid fa-chevron-right arrow"></div>
                 </div>
             </div>
             <script>
@@ -276,6 +276,26 @@
         </div>
     </div>
 </div>
+<script>
+        const arrows = document.querySelectorAll('.arrow');
+const movieLists = document.querySelectorAll('.movie-list');
 
+arrows.forEach((arrow, index) => {
+    const movieList = movieLists[index]; // Associe chaque flèche à sa liste
+
+    arrow.addEventListener('click', () => {
+        const scrollAmount = 300; // Distance de défilement
+        movieList.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+
+        // Revenir au début si on atteint la fin
+        setTimeout(() => {
+            if (movieList.scrollLeft + movieList.clientWidth >= movieList.scrollWidth) {
+                movieList.scrollTo({ left: 0, behavior: 'smooth' });
+            }
+        }, 500);
+    });
+});
+
+</script>
 </body>
 </html>

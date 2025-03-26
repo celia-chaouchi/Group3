@@ -160,8 +160,15 @@ body{
 
 .movie-list{
     display: flex;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
     height: 300px;
     align-items: center;
+}
+
+.movie-list::-webkit-scrollbar{
+    display: none;
 }
 
 .movie-list-item{
@@ -547,4 +554,12 @@ body{
     padding: 10px;
     border-radius: 5px;
     margin-bottom: 10px;
+}
+
+body, html {
+    overflow-x: hidden; /* Cache le défilement horizontal */
+    margin: 0; /* Évite les marges par défaut */
+    padding: 0; /* Évite les rembourrages par défaut */
+    width: 100%; /* Empêche le contenu de dépasser */
+    box-sizing: border-box; /* Gère correctement la largeur totale */
 }
