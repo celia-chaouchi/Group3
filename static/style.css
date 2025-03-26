@@ -160,8 +160,15 @@ body{
 
 .movie-list{
     display: flex;
-    height: 300px;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    height: 345px;
     align-items: center;
+}
+
+.movie-list::-webkit-scrollbar{
+    display: none;
 }
 
 .movie-list-item{
@@ -201,6 +208,12 @@ body{
     top: 10%;
     left: 40px;
     right: 40px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     opacity: 0;
     transition: all 0.5s ease-in-out;
 
@@ -214,6 +227,12 @@ body{
     top: 30%;
     left: 40px;
     right: 40px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 12;
+    -webkit-box-orient: vertical;
     opacity: 0;
     transition: all 0.5s ease-in-out;
 }
@@ -535,4 +554,44 @@ body{
     padding: 10px;
     border-radius: 5px;
     margin-bottom: 10px;
+}
+
+body, html {
+    overflow-x: hidden; /* Cache le défilement horizontal */
+    margin: 0; /* Évite les marges par défaut */
+    padding: 0; /* Évite les rembourrages par défaut */
+    width: 100%; /* Empêche le contenu de dépasser */
+    box-sizing: border-box; /* Gère correctement la largeur totale */
+}
+
+.pagination {
+    position: fixed;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.pagination-btn {
+    padding: 10px;
+    background-color: #ff3535;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+.pagination-btn:hover {
+    background-color: #e02b2b;
+}
+
+#page-input {
+    width: 60px;
+    padding: 5px;
+    text-align: center;
+    border-radius: 5px;
+    border: 1px solid #ff3535;
 }
