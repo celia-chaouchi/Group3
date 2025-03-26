@@ -108,7 +108,7 @@
         <div class="movie-list-container">
             <div class="movie-list2" id="mList"></div>
         </div>
-        <div class="pagination">
+        <div id="pagination" class="pagination">
             <button class="pagination-btn" id="prev-btn">Précédent</button>
             <input type="number" id="page-input" min="1" placeholder="Page" />
             <button class="pagination-btn" id="next-btn">Suivant</button>
@@ -116,98 +116,88 @@
 
         <script>
          document.addEventListener("DOMContentLoaded", function () {
-    let currentPage = 1;
-    const perPage = 50;
-    let currentFilters = {};
+             let currentPage = 1;
+             let totalPages = 1;
+             const perPage = 50;
+             let currentFilters = {};
 
-    function loadMovies(page = 1, filters = {}) {
-        // Combiner les filtres avec la pagination
-        const requestFilters = {
-            ...filters,
-            page: page,
-            per_page: perPage
-        };
+             function loadMovies(page = 1, filters = {}) {
+                 const requestFilters = {
+                     ...filters,
+                     page: page,
+                     per_page: perPage
+                 };
 
-        let queryString = new URLSearchParams(
-            Object.fromEntries(
-                Object.entries(requestFilters).filter(([_, v]) => v != null && v !== '')
-            )
-        ).toString();
+                 let queryString = new URLSearchParams(
+                     Object.fromEntries(
+                         Object.entries(requestFilters).filter(([_, v]) => v != null && v !== '')
+                     )
+                 ).toString();
 
-        fetch(`/list_movies?${queryString}`)
-            .then(response => response.json())
-            .then(data => {
-                let mList = document.getElementById("mList");
-                mList.innerHTML = "";
+                 fetch(`/list_movies?${queryString}`)
+                     .then(response => response.json())
+                     .then(data => {
+                         let mList = document.getElementById("mList");
+                         mList.innerHTML = "";
+                         currentPage = data.current_page;
+                         totalPages = data.pages;
 
-                data.movies.forEach(movie => {
-                    let movieItem = document.createElement("div");
-                    movieItem.classList.add("movie-sheet");
-                    movieItem.innerHTML = `
+                         data.movies.forEach(movie => {
+                             let movieItem = document.createElement("div");
+                             movieItem.classList.add("movie-sheet");
+                             movieItem.innerHTML = `
                         <img class="movie-sheet-img" src="${movie.poster_url}" alt="${movie.name}">
                         <span class="movie-sheet-title">${movie.name}</span>
                         <p class="movie-sheet-description">${movie.desc}</p>
                         <button class="movie-sheet-button" onclick="window.location.href='/movie/${movie.id}'">More information</button>
                     `;
-                    mList.appendChild(movieItem);
-                });
+                             mList.appendChild(movieItem);
+                         });
 
-                updatePagination(data.pages, data.current_page);
-            })
-            .catch(error => console.error("Erreur de chargement des films", error));
-    }
+                         document.getElementById("page-input").value = currentPage;
 
-    function updatePagination(totalPages, currentPage) {
-        let paginationContainer = document.getElementById("pagination");
-        paginationContainer.innerHTML = "";
+                         document.getElementById("prev-btn").disabled = currentPage <= 1;
+                         document.getElementById("next-btn").disabled = currentPage >= totalPages;
+                     })
+                     .catch(error => console.error("Erreur de chargement des films", error));
+             }
 
-        // Page précédente
-        if (currentPage > 1) {
-            let prevButton = document.createElement("button");
-            prevButton.textContent = "Précédent";
-            prevButton.classList.add("pagination-button");
-            prevButton.addEventListener("click", () => loadMovies(currentPage - 1, currentFilters));
-            paginationContainer.appendChild(prevButton);
-        }
+             document.getElementById("prev-btn").addEventListener("click", function() {
+                 if (currentPage > 1) {
+                     loadMovies(currentPage - 1, currentFilters);
+                 }
+             });
 
-        // Numéros de pages
-        for (let i = 1; i <= totalPages; i++) {
-            let pageButton = document.createElement("button");
-            pageButton.textContent = i;
-            pageButton.classList.add("pagination-button");
-            if (i === currentPage) {
-                pageButton.classList.add("active");
-            }
-            pageButton.addEventListener("click", () => loadMovies(i, currentFilters));
-            paginationContainer.appendChild(pageButton);
-        }
+             document.getElementById("next-btn").addEventListener("click", function() {
+                 if (currentPage < totalPages) {
+                     loadMovies(currentPage + 1, currentFilters);
+                 }
+             });
 
-        // Page suivante
-        if (currentPage < totalPages) {
-            let nextButton = document.createElement("button");
-            nextButton.textContent = "Suivant";
-            nextButton.classList.add("pagination-button");
-            nextButton.addEventListener("click", () => loadMovies(currentPage + 1, currentFilters));
-            paginationContainer.appendChild(nextButton);
-        }
-    }
+             document.getElementById("page-input").addEventListener("change", function() {
+                 let page = parseInt(this.value);
+                 if (page >= 1 && page <= totalPages) {
+                     loadMovies(page, currentFilters);
+                 } else {
+                     this.value = currentPage;
+                 }
+             });
 
-    document.getElementById("filterForm").addEventListener("submit", function (event) {
-        event.preventDefault();
-        let formData = new FormData(this);
-        currentFilters = {};
-        formData.forEach((value, key) => {
-            if (value) {
-                currentFilters[key] = value;
-            }
-        });
-        currentPage = 1;
-        loadMovies(currentPage, currentFilters);
-    });
+             document.getElementById("filterForm").addEventListener("submit", function (event) {
+                 event.preventDefault();
+                 let formData = new FormData(this);
+                 currentFilters = {};
+                 formData.forEach((value, key) => {
+                     if (value) {
+                         currentFilters[key] = value;
+                     }
+                 });
+                 currentPage = 1;
+                 loadMovies(currentPage, currentFilters);
+             });
 
-    // Charger les films initialement
-    loadMovies(currentPage);
-});
+             loadMovies(currentPage);
+         });
         </script>
     </div>
 </div>
