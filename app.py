@@ -185,11 +185,16 @@ def get_movie(movie_id):
 
 
 @app.route("/list_movies")
-def get_movies():
+def list_movies():
+    # Nombre de films par page
+    per_page = request.args.get('per_page', 50, type=int)
+    page = request.args.get('page', 1, type=int)
+
+    # Préparation de la requête de base
     query = Movies.query
 
+    # Filtres (identique à votre implémentation précédente)
     release_year = request.args.get("release_year", type=int)
-    release_type = request.args.get("release_type", type=str)
     rating = request.args.get("rating", type=float)
     duration = request.args.get("duration", type=int)
     genre = request.args.get("genre", type=str)
@@ -203,6 +208,7 @@ def get_movies():
     language = request.args.get("language", type=str)
     theme = request.args.get("theme", type=str)
 
+    # Application des filtres (identique à votre implémentation précédente)
     if release_year:
         query = query.filter(Movies.date == release_year)
     if rating:
@@ -231,18 +237,33 @@ def get_movies():
     if theme:
         query = query.join(Themes).filter(Themes.theme == theme)
 
-    movies = query.all()
+    # Pagination
+    total_movies = query.count()
+    total_pages = (total_movies + per_page - 1) // per_page
+
+    movies = (query.order_by(Movies.id)
+              .offset((page - 1) * per_page)
+              .limit(per_page)
+              .all())
 
     movie_list = []
     for movie in movies:
         poster_url = url_for('get_poster', movie_id=movie.id)
         movie_list.append({
-            "id": movie.id, "name": movie.name, "date": movie.date,
-            "rating": movie.rating, "desc": movie.description,
+            "id": movie.id,
+            "name": movie.name,
+            "date": movie.date,
+            "rating": movie.rating,
+            "desc": movie.description,
             "poster_url": poster_url
         })
 
-    return jsonify(movie_list)
+    return jsonify({
+        "movies": movie_list,
+        "current_page": page,
+        "pages": total_pages,
+        "total_movies": total_movies
+    })
 
 @app.route("/movie/<int:movie_id>", methods=["GET", "POST"])
 def movie_detail(movie_id):

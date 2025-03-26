@@ -563,3 +563,35 @@ body, html {
     width: 100%; /* Empêche le contenu de dépasser */
     box-sizing: border-box; /* Gère correctement la largeur totale */
 }
+
+.pagination {
+    position: fixed;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.pagination-btn {
+    padding: 10px;
+    background-color: #ff3535;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+.pagination-btn:hover {
+    background-color: #e02b2b;
+}
+
+#page-input {
+    width: 60px;
+    padding: 5px;
+    text-align: center;
+    border-radius: 5px;
+    border: 1px solid #ff3535;
+}
