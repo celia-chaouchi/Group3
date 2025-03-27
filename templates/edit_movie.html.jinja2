@@ -29,7 +29,11 @@
         <div class="profile-container">
             <div class="profile-text-container">
                 <div class="button">
-                    <a href="#" class="profile-text">Profile</a>
+                     {% if session.get("user_id") %}
+                             <a href="/logout" class="profile-text">Logout</a>
+                        {% else %}
+                            <a href="/login" class="profile-text">Login</a>
+                        {% endif %}
                 </div>
             </div>
         </div>

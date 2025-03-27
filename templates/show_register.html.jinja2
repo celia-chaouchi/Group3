@@ -1,6 +1,7 @@
 <html>
   <head>
     <title>Flask Intro - register page</title>
+      <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="static/bootstrap.min.css" rel="stylesheet" media="screen">
@@ -12,19 +13,16 @@
 
   </head>
   <body>
-  <div class="navbar">
+      <div class="navbar">
     <div class="navbar-container">
-        <div class="logo-container"><a href="/welcome" class="logo">F'ILM(T)</a></div>
+        <div class="logo-container"><h1 class="logo">F'ILM(T)</h1></div>
         <div class="menu-container">
             <ul class="menu-list">
                 <li><a href="/welcome" class="menu-list-button">Home</a></li>
                 <li><a href="/movies" class="menu-list-button">Movies</a></li>
-                <li><a href="#" class="menu-list-button">Series</a></li>
-                <li><a href="#" class="menu-list-button">About</a></li>
-                <li><a href="#" class="menu-list-button">Contact</a></li>
             </ul>
         </div>
-  </div>
+    </div>
     <div class="container login-container">
         <h1>Register</h1>
         <form action="" method="post">
